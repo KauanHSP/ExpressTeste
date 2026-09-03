@@ -8,6 +8,12 @@ const usuarios = [
     {id: 2, nome: "Fábio"},
     {id: 3, nome: "João"}
 ]
+const produtos = [
+    {id: 1, nome: "celular", categoria: "eletronico"},
+    {id: 2, nome: "notebook", categoria: "eletronico"},
+    {id: 3, nome: "livros", categoria: "entretenimento"},
+    {id: 4, nome: "DVD", categoria: "software"}
+]
 
 app.get('/', (req, res) =>{
     res.send('Bem-vindo ao Express!');
@@ -24,7 +30,7 @@ app.post('/usuarios', (req,res) =>{
     }
     usuarios.push(novoUsuario);
     res.status(201).json(novoUsuario);
-})
+});
 
 app.get('/usuario/:id', (req,res) =>{
     const id = req.params.id;
@@ -35,6 +41,15 @@ app.get('/usuario/:id', (req,res) =>{
         return res.status(404).json({error: 'Usuário não encontrado!'})
     }
     res.status(200).json(usuario);
+});
+
+app.get('/produtos', (req, res) =>{
+    const categoria = req.query.categoria.toLocaleLowerCase()
+    const resultado = produtos.filter(p => p.categoria == categoria.toLocaleLowerCase())
+    if(!resultado){
+        res.status(404).json({error: 'Produto nao encontrado'})
+    }
+    res.status(200).json(resultado)
 });
 
 app.listen(PORT, () => {
